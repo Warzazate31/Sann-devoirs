@@ -1,0 +1,43 @@
+<!--.map(), .filter(), .reduce() et .join() transforment, filtrent, additionnent et recollent des listes.
+condition ? a : b choisit entre deux possibilités. Ici, ça sert à afficher soit « Add to Cart », soit le sélecteur − / +.
+Les accents graves avec ${...} insèrent des variables dans le texte HTML.
+La délégation d'événements : un seul écouteur de clic sur toute la grille, parce que les boutons sont recréés à chaque mise à jour.
+data-add, data-inc, data-dec sont des étiquettes sur les boutons. Elles permettent au code de savoir quel bouton a été cliqué.
+<picture> et <source media> font choisir au navigateur la bonne taille d'image selon l'écran.-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product list with cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="products">
+      <h1>Desserts</h1>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <aside class="cart" id="cart" aria-live="polite"></aside>
+  </main>
+
+  <div class="modal-overlay" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="24" fill="#1EA575" />
+        <path d="M14 25l7 7 13-15" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <h2 id="modal-title">Order Confirmed</h2>
+      <p class="modal-sub">We hope you enjoy your food!</p>
+      <div class="modal-list" id="modal-list"></div>
+      <button class="btn-primary" id="new-order">Start New Order</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
